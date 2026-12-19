@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+  {% for css in post.article_css %}
+  <link rel="stylesheet" href="{{ css }}">
+  {% endfor %}
+{% endblock %}
+
+{% block content %}
+<div class="post-layout {% if post.toc | length < 1 %}no-toc{% endif %} {% if post.sidenotes %}has-sidenotes{% endif %}">
+  {% if post.toc | length >= 1 %}
+  <aside class="post-toc" aria-label="文章目录">
+    <nav>
+      <a class="toc-top active" href="#post-start">概览</a>
+      {% for item in post.toc %}
+      <a class="toc-item toc-l{{ item.level }}" href="#{{ item.id }}">{{ item.text }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  {% endif %}
+
+  <article class="post-main" id="post-start">
+    <header class="post-header">
+      <h1 class="post-title">{{ post.title }}</h1>
+      {% if post.summary %}
+      <p class="post-lede">{{ post.summary }}</p>
+      {% endif %}
+      <div class="post-meta">
+        <time datetime="{{ post.date }}">{{ post.date | date_cn }}</time>
+        {% if post.updated and post.updated != post.date %}
+        <span class="sep">·</span>
+        <span>更新于 {{ post.updated | date_cn }}</span>
+        {% endif %}
+        <span class="sep">·</span>
+        <span>约 {{ post.reading_minutes }} 分钟阅读</span>
+        {% if post.assisted_by %}
+        <span class="sep">·</span>
+        <span>文本由 {{ post.assisted_by }} 辅助</span>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="post-body">
+      {{ post.body_html | safe }}
+    </div>
+
+    {% if post.errata %}
+    <section class="errata">
+      <h2>勘误与更新</h2>
+      <ul>
+        {% for e in post.errata %}
+        <li><span class="mono">{{ e.date }}</span> — {{ e.text }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if post.bibtex %}
+    <section class="bibtex-section">
+      <h2>引用</h2>
+      <div class="bibtex-box">
+        <div class="code-bar">
+          <span class="code-lang">bibtex</span>
+          <button class="copy-btn" type="button">复制</button>
+        </div>
+        <pre><code>{{ post.bibtex }}</code></pre>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if prev_post or next_post %}
+    <nav class="post-pager" aria-label="文章导航">
+      {% if prev_post %}
+      <a class="pager-item" href="{{ prev_post.url }}">
+        <span class="pager-label">← 上一篇</span>
+        <span class="pager-title">{{ prev_post.title }}</span>
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if next_post %}
+      <a class="pager-item pager-next" href="{{ next_post.url }}">
+        <span class="pager-label">下一篇 →</span>
+        <span class="pager-title">{{ next_post.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </article>
+
+  {% if post.sidenotes %}
+  <aside class="post-sidenotes" aria-label="右侧参考文献">
+    {% for sn in post.sidenotes %}
+    <div class="sidenote" data-fn="{{ sn.num }}" id="sidenote-{{ sn.num }}">
+      <a class="sidenote-num" href="#fn:{{ sn.num }}" title="查看文末完整文献">{{ sn.num }}</a><span class="sidenote-text">{{ sn.html | safe }}</span>
+    </div>
+    {% endfor %}
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+  {% for js in post.article_js %}
+  <script defer src="{{ js }}"></script>
+  {% endfor %}
+{% endblock %}

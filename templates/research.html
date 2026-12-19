@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+{% if site.papers %}
+<section class="pi-timeline-wrap pi-research-wrap" aria-label="Research Papers">
+  <p class="pi-research-note">* denotes equal contribution.</p>
+  <ol class="pi-timeline">
+    {% for paper in site.papers %}
+    {% set style = paper.style or ('featured' if paper.accepted else 'box') %}
+    {% set badge = paper.badge or (paper.venue if (style == 'featured' and paper.venue) else '') %}
+    <li class="pi-tl-item">
+      <span class="pi-tl-dot" aria-hidden="true"></span>
+      <div class="pi-card pi-card-{{ style }}">
+        <div class="pi-card-top">
+          <span class="pi-card-heading">
+            {% if badge %}<span class="pi-badge">{{ badge }}</span>{% endif %}
+            {% if paper.url %}
+            <a class="pi-card-title" href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a>
+            {% else %}
+            <span class="pi-card-title">{{ paper.title }}</span>
+            {% endif %}
+          </span>
+          <span class="pi-card-date">{{ paper.date }}</span>
+        </div>
+        {% if paper.authors %}
+        <p class="pi-card-authors">{{ paper.authors | safe }}</p>
+        {% endif %}
+        {% if paper.summary %}
+        <p class="pi-card-desc">{{ paper.summary }}</p>
+        {% endif %}
+        {% if paper.links %}
+        <div class="pi-card-links">
+          {% for lk in paper.links %}
+          <a href="{{ lk.url }}" target="_blank" rel="noopener">{{ lk.label }} →</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}

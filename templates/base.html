@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="{{ site.lang or 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_desc or site.description }}">
+  <meta name="author" content="{{ site.author }}">
+  <link rel="canonical" href="{{ site.site_url.rstrip('/') }}{{ canonical }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+  <link rel="preload" href="/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  {% if wide_page %}
+  <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+  <link rel="stylesheet" href="/css/style.css">
+  {% block extra_head %}{% endblock %}
+  {% if post is defined and post.has_math %}
+    {% if post.math_engine == 'mathjax' %}
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEnvironments: true,
+        tags: "ams",
+        macros: Object.assign({
+          E: "\\mathbb{E}",
+          R: "\\mathbb{R}",
+          N: "\\mathcal{N}",
+          P: "\\mathbb{P}",
+          Var: "\\operatorname{Var}",
+          Cov: "\\operatorname{Cov}",
+          argmin: "\\operatorname*{arg\\,min}",
+          argmax: "\\operatorname*{arg\\,max}",
+          kl: "D_{\\mathrm{KL}}"
+        }, {{ (post.math_macros or {}) | tojson | safe }})
+      },
+      options: {
+        skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" crossorigin="anonymous"></script>
+    {% else %}
+  <link rel="stylesheet" href="/katex/katex.min.css">
+  <script defer src="/katex/katex.min.js"></script>
+  <script defer src="/katex/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        var macros = Object.assign({
+          "\\E": "\\mathbb{E}",
+          "\\R": "\\mathbb{R}",
+          "\\N": "\\mathcal{N}",
+          "\\P": "\\mathbb{P}",
+          "\\Var": "\\operatorname{Var}",
+          "\\Cov": "\\operatorname{Cov}",
+          "\\argmin": "\\operatorname*{arg\\,min}",
+          "\\argmax": "\\operatorname*{arg\\,max}",
+          "\\kl": "D_{\\mathrm{KL}}"
+        }, {{ (post.math_macros or {}) | tojson | safe }});
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+            { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+            { left: "\\begin{gather}", right: "\\end{gather}", display: true },
+            { left: "\\begin{gather*}", right: "\\end{gather*}", display: true },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "$", right: "$", display: false }
+          ],
+          macros: macros,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+    {% endif %}
+  {% endif %}
+</head>
+<body class="{% if wide_page %}page-post{% else %}page-pi{% endif %}">
+  <div class="{% if wide_page %}post-container{% if has_sidenotes %} post-container-sidenotes{% endif %}{% else %}pi-column{% endif %}">
+    <header class="pi-header">
+      <a class="pi-brand hover-swap hover-swap-brand" href="/" aria-label="{{ site.brand }} ({{ site.brand_zh or '雷明坤' }})">
+        <span class="lang-en">{{ site.brand }}</span>
+        <span class="lang-zh" aria-hidden="true">{{ site.brand_zh or '雷明坤' }}</span>
+      </a>
+      <nav class="pi-nav" aria-label="Primary">
+        <a href="/" class="{% if active_nav == 'home' %}active{% endif %}">Home</a>
+        <a href="/research/" class="{% if active_nav == 'research' %}active{% endif %}">Research</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <a id="to-top" href="#top" hidden aria-label="返回顶部">↑ 顶部</a>
+
+  <script>
+    (function () {
+      document.querySelectorAll(".copy-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var wrap = b.closest(".code-wrap, .bibtex-box");
+          var target = wrap && wrap.querySelector("pre");
+          if (!target) return;
+          navigator.clipboard.writeText(target.innerText).then(function () {
+            var old = b.textContent;
+            b.textContent = "已复制";
+            setTimeout(function () { b.textContent = old; }, 1400);
+          });
+        });
+      });
+
+      var topBtn = document.getElementById("to-top");
+      if (topBtn) {
+        window.addEventListener("scroll", function () {
+          topBtn.hidden = window.scrollY < 560;
+        }, { passive: true });
+        topBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      /* ScrollSpy for left sticky TOC on blog post pages (pi.website style) */
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".post-toc a[href^='#']"));
+      if (tocLinks.length) {
+        var headings = tocLinks.map(function (a) {
+          return document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+        }).filter(Boolean);
+        function setActive(id) {
+          tocLinks.forEach(function (a) {
+            var target = decodeURIComponent(a.getAttribute("href").slice(1));
+            a.classList.toggle("active", target === id);
+          });
+        }
+        if (headings.length) setActive(headings[0].id);
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: "-10% 0px -75% 0px", threshold: 0 });
+        headings.forEach(function (h) { io.observe(h); });
+      }
+
+      /* Right-margin Tufte / Thinking Machines sidenotes positioning + bidirectional hover */
+      var sideRail = document.querySelector(".post-sidenotes");
+      if (sideRail) {
+        var sideNotes = Array.prototype.slice.call(sideRail.querySelectorAll(".sidenote[data-fn]"));
+        function positionSidenotes() {
+          if (window.getComputedStyle(sideRail).display === "none") return;
+          var railTop = sideRail.getBoundingClientRect().top;
+          var minTop = 0;
+          var gap = 14;
+          sideNotes.forEach(function (note) {
+            var num = note.getAttribute("data-fn");
+            var ref = document.getElementById("fnref:" + num);
+            if (!ref) return;
+            var desired = Math.max(0, ref.getBoundingClientRect().top - railTop - 3);
+            var top = Math.max(desired, minTop);
+            note.style.top = top + "px";
+            minTop = top + note.offsetHeight + gap;
+          });
+          sideRail.style.minHeight = minTop + "px";
+        }
+
+        function setPairActive(num, on) {
+          var sn = document.getElementById("sidenote-" + num);
+          if (sn) sn.classList.toggle("is-active", on);
+          document.querySelectorAll('.footnote-ref[href="#fn:' + num + '"]').forEach(function (a) {
+            a.classList.toggle("is-active", on);
+          });
+        }
+
+        sideNotes.forEach(function (note) {
+          var num = note.getAttribute("data-fn");
+          note.addEventListener("mouseenter", function () { setPairActive(num, true); });
+          note.addEventListener("mouseleave", function () { setPairActive(num, false); });
+        });
+        document.querySelectorAll(".footnote-ref[href^='#fn:']").forEach(function (a) {
+          var num = a.getAttribute("href").slice(4);
+          a.addEventListener("mouseenter", function () { setPairActive(num, true); });
+          a.addEventListener("mouseleave", function () { setPairActive(num, false); });
+        });
+
+        var rafId = 0;
+        function schedulePosition() {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(positionSidenotes);
+        }
+        schedulePosition();
+        window.addEventListener("load", schedulePosition);
+        window.addEventListener("resize", schedulePosition, { passive: true });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(schedulePosition);
+        }
+        var postBody = document.querySelector(".post-body");
+        if (postBody && typeof ResizeObserver === "function") {
+          new ResizeObserver(schedulePosition).observe(postBody);
+        }
+      }
+    })();
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

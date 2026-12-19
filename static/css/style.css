@@ -1,0 +1,997 @@
+/* ==========================================================================
+   Mingkun Lei — Pixel-Faithful Physical Intelligence (pi.website) Style
+   + kimi-k3-roofline Wide Canvas & Model Architecture Showcase
+
+   Self-hosted WOFF2 fonts (zero external Google Fonts dependency):
+   - Newsreader (Signifier-inspired sharp serif): Brand wordmark & post titles
+   - IBM Plex Mono: Home/Research nav, bio, timeline cards, dates, chart titles
+   - IBM Plex Sans: Blog post body & left sticky TOC (pi.website blog + kimi-k3)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-500.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --page: #f5f4ef;
+  --card-bg: #f8f7f3;
+  --surface: #fcfbf8;
+  --surface-soft: #eceae1;
+  --ink: #111111;
+  --ink-2: #52514d;
+  --muted: #76756f;
+  --line: #d8d6ce;
+  --wash: rgba(17, 17, 17, 0.04);
+  --pi-gold: #fbd45b;
+
+  /* Semantic palette for wide model architecture diagrams (kimi-k3-roofline) */
+  --c-blue: #2a78d6;
+  --c-orange: #eb6834;
+  --c-green: #1baf7a;
+  --c-amber: #eda100;
+  --c-purple: #4a3aa7;
+  --c-pink: #e87ba4;
+  --note-bg: #fdf1d6;
+  --warn-bg: rgba(227, 73, 72, 0.08);
+  --warn-border: #d94645;
+
+  --font-serif: "Newsreader", "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "PingFang SC", "Noto Sans SC", monospace;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--pi-gold);
+  color: #111111;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1. Home & Research Pages — Left-Aligned pi.website Column + Timeline
+   ========================================================================== */
+.pi-column {
+  max-width: 780px;
+  margin: 0;
+  padding: 52px 48px 96px 56px;
+}
+
+.pi-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.pi-brand {
+  font-family: var(--font-serif);
+  font-size: 33px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Zero-jitter EN <-> ZH hover swap (brand wordmark + bio name/university) */
+.hover-swap {
+  display: inline-grid;
+  align-items: baseline;
+  vertical-align: baseline;
+  position: relative;
+}
+.hover-swap > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.16s ease;
+}
+.hover-swap .lang-zh {
+  opacity: 0;
+  pointer-events: none;
+}
+.hover-swap:hover .lang-en,
+.hover-swap:focus-visible .lang-en {
+  opacity: 0;
+}
+.hover-swap:hover .lang-zh,
+.hover-swap:focus-visible .lang-zh {
+  opacity: 1;
+}
+
+.hover-swap-brand .lang-zh {
+  justify-self: start;
+  letter-spacing: 0.04em;
+}
+
+.pi-intro .hover-swap {
+  cursor: default;
+}
+.pi-intro .hover-swap:focus-visible {
+  outline: none;
+}
+.pi-intro .hover-swap .lang-en {
+  border-bottom: 1px dotted #9b9990;
+  padding-bottom: 1px;
+}
+.pi-intro .hover-swap .lang-zh {
+  border-bottom: 1px solid var(--ink);
+  background: rgba(251, 212, 91, 0.34);
+  padding: 0 3px 1px;
+}
+.pi-intro .hover-swap-center .lang-zh {
+  justify-self: center;
+  letter-spacing: 0.1em;
+}
+.pi-intro .hover-swap-left .lang-zh {
+  justify-self: start;
+}
+
+.pi-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.pi-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #a09e96;
+  transition: border-color 0.12s ease;
+}
+.pi-nav a:hover {
+  border-bottom: 2px solid var(--ink);
+}
+.pi-nav a.active {
+  border-bottom: 2.5px solid var(--ink);
+}
+
+/* Homepage Intro (pi.website crisp monospace) */
+.pi-intro {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--ink);
+  margin-bottom: 44px;
+}
+
+.pi-intro p {
+  margin: 0 0 8px;
+}
+
+.pi-intro a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1px;
+}
+.pi-intro a:hover {
+  background: var(--pi-gold);
+}
+
+.pi-intro-links {
+  margin-top: 22px !important;
+  color: var(--ink-2);
+}
+.pi-intro-links a {
+  color: var(--ink);
+  border-bottom: 1px solid #6e6d67;
+}
+.pi-intro-links .link-gap {
+  display: inline-block;
+  width: 18px;
+}
+
+/* Timeline + Cards (exact pi.website left line, square dot, bold-shadow vs light box) */
+.pi-timeline-wrap {
+  margin-top: 12px;
+}
+
+.pi-research-wrap {
+  margin-top: 4px;
+}
+
+.pi-research-note {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pi-timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 12px;
+}
+
+/* Continuous vertical hairline on the left */
+.pi-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.pi-tl-item {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 18px;
+}
+.pi-tl-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Crisp small black square marker on the vertical line */
+.pi-tl-dot {
+  position: absolute;
+  left: 6px;
+  top: 22px;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--ink);
+}
+
+/* Base Card */
+.pi-card {
+  display: block;
+  padding: 16px 20px 18px;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.14s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* Accepted paper / Featured post: thin top/left black border + bold hard right-bottom shadow */
+.pi-card-featured {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  box-shadow: 2.5px 3px 0 var(--ink);
+}
+a.pi-card-featured:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 4px 0 var(--ink);
+}
+
+/* Standard preprint / normal post: clean subtle hairline border */
+.pi-card-box {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+}
+.pi-card-box:hover {
+  border-color: var(--ink);
+}
+
+/* Plain open timeline row (non-first-author papers / minor posts — matches pi.website borderless rows) */
+.pi-card-plain {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 14px 20px 16px;
+}
+.pi-card-plain:hover {
+  border-color: var(--line);
+  background: var(--card-bg);
+}
+.pi-card-plain .pi-card-title {
+  font-weight: 500;
+}
+
+.pi-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pi-card-heading {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink);
+  min-width: 0;
+}
+
+/* Signature pi.website yellow highlight badge (Venue name / New) */
+.pi-badge {
+  display: inline-block;
+  background: var(--pi-gold);
+  color: #111111;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 2px 6px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.pi-card-title {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.pi-card-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pi-card-date {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pi-card-authors {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.pi-card-authors strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pi-card-desc {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.pi-card-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+}
+.pi-card-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+.pi-card-links a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  background: var(--pi-gold);
+}
+
+/* ==========================================================================
+   2. Wide Blog Post Page — pi.website Blog + kimi-k3-roofline Wide Layout
+   ========================================================================== */
+.post-container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 40px 44px 96px;
+}
+
+.post-container-sidenotes {
+  max-width: 1400px;
+  padding: 40px 36px 96px;
+}
+
+.page-post .pi-header {
+  margin-bottom: 44px;
+  padding-bottom: 18px;
+  border-bottom: 1px dotted var(--line);
+}
+
+/* Left sticky TOC (pi.website Screenshot 2) + Wide Right Content (kimi-k3) */
+.post-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 0 56px;
+  align-items: start;
+}
+
+/* 3-column Thinking Machines / Tufte layout when post has footnotes/sidenotes */
+.post-layout.has-sidenotes {
+  grid-template-columns: 196px minmax(0, 800px) 272px;
+  gap: 0 42px;
+}
+
+.post-layout.no-toc {
+  grid-template-columns: minmax(0, 1fr);
+}
+.post-layout.no-toc.has-sidenotes {
+  grid-template-columns: minmax(0, 820px) 280px;
+  gap: 0 48px;
+}
+
+.post-toc {
+  position: sticky;
+  top: 32px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.post-toc nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-toc a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+.post-toc a:hover {
+  color: var(--ink);
+}
+.post-toc a.active {
+  color: var(--ink);
+  font-weight: 500;
+}
+.post-toc a.toc-l3 {
+  padding-left: 12px;
+  font-size: 12.5px;
+}
+
+.post-main {
+  min-width: 0;
+  max-width: 1020px;
+}
+
+.post-header {
+  margin-bottom: 34px;
+  padding-bottom: 24px;
+  border-bottom: 1px dotted var(--line);
+}
+
+.post-title {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.post-lede {
+  margin: 0 0 16px;
+  max-width: 820px;
+  font-family: var(--font-sans);
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Blog body: crisp sans-serif like pi.website Screenshot 2 + kimi-k3-roofline */
+.post-body {
+  font-family: var(--font-sans);
+  font-size: 17.5px;
+  line-height: 1.76;
+  color: #161615;
+}
+
+/* Prose paragraphs stay comfortably readable while charts/SVGs/code fill full 1020px */
+.post-body > p,
+.post-body > ul,
+.post-body > ol,
+.post-body > blockquote,
+.post-body > h2,
+.post-body > h3 {
+  max-width: 820px;
+}
+
+.post-body a {
+  color: #4a4945;
+  text-decoration: none;
+  border-bottom: 1px solid #9d9b93;
+  padding-bottom: 1px;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+.post-body a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  background: rgba(251, 212, 91, 0.35);
+}
+
+.post-body h2 {
+  margin: 48px 0 16px;
+  padding-top: 16px;
+  border-top: 1px dotted var(--line);
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  scroll-margin-top: 28px;
+}
+.post-body h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+
+.post-body h3 {
+  margin: 30px 0 10px;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+  scroll-margin-top: 28px;
+}
+
+.anchor {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted) !important;
+  border-bottom: 0 !important;
+  opacity: 0;
+  transition: opacity 0.14s;
+}
+.post-body h2:hover .anchor,
+.post-body h3:hover .anchor { opacity: 1; background: none !important; }
+
+.post-body p { margin: 0 0 22px; }
+.post-body ul, .post-body ol { margin: 0 0 22px; padding-left: 1.5em; }
+.post-body li { margin: 6px 0; }
+
+.post-body blockquote {
+  margin: 22px 0;
+  padding: 12px 18px;
+  background: var(--note-bg);
+  border-left: 3px solid var(--c-amber);
+  border-radius: 4px;
+  color: var(--ink-2);
+}
+.post-body blockquote p:last-child { margin-bottom: 0; }
+
+.post-body hr {
+  border: 0;
+  height: 14px;
+  margin: 40px 0;
+  background-image: radial-gradient(circle, #c8c5bc 1px, transparent 1px);
+  background-size: 8px 6px;
+  opacity: 0.7;
+}
+
+.chart-title {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.post-body code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Wide Code Blocks & Tables */
+.code-wrap, .bibtex-box {
+  margin: 20px 0 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px 6px 14px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.copy-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+.copy-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+.code-wrap pre, .bibtex-box pre {
+  margin: 0;
+  padding: 15px 18px;
+  overflow-x: auto;
+  font: 13.5px/1.62 var(--font-mono);
+  background: transparent;
+}
+.code-wrap pre code, .bibtex-box pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Pygments tokens (clean light theme) */
+.codehilite .c, .codehilite .c1, .codehilite .cm, .codehilite .ch, .codehilite .cp { color: #7a7870; font-style: italic; }
+.codehilite .k, .codehilite .kn, .codehilite .kd, .codehilite .kt { color: #8c2da8; font-weight: 500; }
+.codehilite .s, .codehilite .s1, .codehilite .s2, .codehilite .sb, .codehilite .se { color: #167546; }
+.codehilite .nb, .codehilite .nf, .codehilite .nc { color: #1e5bb0; }
+.codehilite .nv, .codehilite .mi, .codehilite .mf, .codehilite .m { color: #b85110; }
+.codehilite .o, .codehilite .ow { color: #a8324e; }
+
+/* Wide Figures & Tables (dotted separator + bold mono caption like Screenshot 2) */
+.post-figure {
+  margin: 30px 0;
+  padding: 20px 0 4px;
+  border-top: 1px dotted var(--line);
+  text-align: left;
+}
+.post-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.post-figure figcaption {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.table-wrap { margin: 22px 0; overflow-x: auto; }
+.post-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.post-body th, .post-body td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.post-body th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-soft);
+}
+
+/* Footnotes & Right-Margin Sidenotes (Thinking Machines / Tufte style) */
+.post-body sup { scroll-margin-top: 40px; line-height: 0; }
+.footnote-ref {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 0 2px;
+  color: var(--ink-2) !important;
+  border-bottom: 0 !important;
+  border-radius: 2px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.footnote-ref:hover,
+.footnote-ref.is-active {
+  background: var(--pi-gold) !important;
+  color: var(--ink) !important;
+}
+
+.post-sidenotes {
+  position: relative;
+  min-width: 0;
+}
+
+.sidenote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.56;
+  color: var(--ink-2);
+  padding: 3px 6px 3px 9px;
+  border-left: 2px solid transparent;
+  overflow-wrap: break-word;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.sidenote:hover,
+.sidenote.is-active {
+  color: var(--ink);
+  border-left-color: var(--pi-gold);
+  background: rgba(251, 212, 91, 0.16);
+}
+.sidenote-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--muted);
+  text-decoration: none;
+  margin-right: 4px;
+}
+.sidenote:hover .sidenote-num,
+.sidenote.is-active .sidenote-num {
+  color: var(--ink);
+}
+.sidenote a:not(.sidenote-num) {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid #b5b3aa;
+}
+.sidenote a:not(.sidenote-num):hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.footnotes {
+  margin-top: 52px;
+  padding-top: 14px;
+  border-top: 1px dotted var(--line);
+  font-size: 14px;
+  color: var(--ink-2);
+  max-width: 820px;
+}
+.footnotes h2 { font-size: 18px; margin-top: 0; border-top: 0; padding-top: 0; }
+.footnotes ol { padding-left: 1.6em; }
+.footnotes li { margin-bottom: 8px; line-height: 1.6; }
+.footnotes p { margin: 0; }
+.footnote-backref { color: var(--muted) !important; font-size: 12px; border-bottom: 0 !important; }
+
+.errata, .bibtex-section {
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px dotted var(--line);
+  max-width: 820px;
+}
+.errata h2, .bibtex-section h2 { font-family: var(--font-mono); font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+
+.post-pager {
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 1px dotted var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pager-item { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; }
+.pager-next { text-align: right; }
+.pager-label { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.pager-title { font-family: var(--font-sans); font-size: 15.5px; font-weight: 500; color: var(--ink); }
+
+/* ---------- Built-in Model Architecture Showcase Primitives (kimi-k3-roofline) ---------- */
+.arch-panel {
+  margin: 30px 0;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.arch-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.arch-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.arch-sub {
+  margin: 3px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface-soft); }
+.seg button {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 11px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.seg button:last-child { border-right: 0; }
+.seg button.active { background: var(--ink); color: #fff; }
+.arch-stage { overflow-x: auto; padding: 6px 0; }
+.arch-stage svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 10px; }
+.tile { background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 13px; }
+.tile-label { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.tile-value { font-family: var(--font-mono); font-size: 21px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.tile-note { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.layers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.layer-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.arch-inspector {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--pi-gold);
+  background: var(--wash);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.arch-inspector strong { color: var(--ink); }
+
+.callout {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--wash);
+  border-left: 3.5px solid var(--c-blue);
+  font-size: 15.5px;
+  max-width: 820px;
+}
+.callout.warn {
+  background: var(--warn-bg);
+  border-left-color: var(--warn-border);
+}
+
+#to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 25;
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-decoration: none;
+}
+#to-top:hover { border-color: var(--ink); }
+
+.not-found { padding: 48px 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.75; }
+.not-found-code { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+.not-found h1 { font-family: var(--font-serif); font-size: 32px; font-weight: 400; margin: 0 0 14px; }
+.not-found a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+.not-found a:hover { background: var(--pi-gold); }
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .post-layout.has-sidenotes {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 0 44px;
+  }
+  .post-layout.no-toc.has-sidenotes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .post-sidenotes {
+    display: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .post-layout,
+  .post-layout.has-sidenotes { grid-template-columns: 1fr; }
+  .post-toc {
+    position: static;
+    max-height: none;
+    margin-bottom: 28px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .post-toc nav { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
+  .layers { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .pi-column { padding: 32px 20px 64px; }
+  .post-container { padding: 28px 20px 64px; }
+  .pi-brand { font-size: 26px; }
+  .pi-card-top { flex-direction: column; gap: 4px; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .post-pager { grid-template-columns: 1fr; }
+}

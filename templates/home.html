@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="pi-intro">
+  {% for line in site.bio %}
+  <p>{{ line | safe }}</p>
+  {% endfor %}
+  {% if site.links %}
+  <p class="pi-intro-links">
+    {% for lk in site.links %}
+    <a href="{{ lk.url }}" target="_blank" rel="noopener">{{ lk.label }} →</a>{% if not loop.last %}<span class="link-gap"></span>{% endif %}
+    {% endfor %}
+  </p>
+  {% endif %}
+</section>
+
+{% if posts %}
+<section class="pi-timeline-wrap" aria-label="Blog">
+  <ol class="pi-timeline">
+    {% for p in posts %}
+    <li class="pi-tl-item">
+      <span class="pi-tl-dot" aria-hidden="true"></span>
+      <a class="pi-card pi-card-{{ p.card_style }}" href="{{ p.url }}">
+        <div class="pi-card-top">
+          <span class="pi-card-heading">
+            {% if p.badge %}<span class="pi-badge">{{ p.badge }}</span>{% endif %}
+            <span class="pi-card-title">{{ p.title }}</span>
+          </span>
+          <time class="pi-card-date" datetime="{{ p.date }}">{{ p.date | date_en }}</time>
+        </div>
+        <p class="pi-card-desc">{{ p.summary }}</p>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,131 @@
+# 站点全局配置（修改后运行 python3 build.py 即可）
+title: "Mingkun Lei"
+brand: "Mingkun Lei"
+brand_zh: "雷明坤"
+site_url: "https://mingkunlei.github.io"
+author: "Mingkun Lei"
+email: "lcbit2001@gmail.com"
+lang: "zh-CN"
+description: "Mingkun Lei — Personal Homepage & Research."
+
+markdown:
+  hard_wraps: true
+  summary_chars: 110
+
+# 首页自我介绍（悬浮名字与学校切换为中文，附 GitHub 主页同款导师链接）
+bio:
+  - "🤗 Hello! I am <span class=\"hover-swap hover-swap-center\" tabindex=\"0\"><span class=\"lang-en\">Mingkun Lei</span><span class=\"lang-zh\" aria-hidden=\"true\">雷明坤</span></span>. Nice to meet you!"
+  - "📖 I received my bachelor's degree in Computer Science from <span class=\"hover-swap hover-swap-left\" tabindex=\"0\"><span class=\"lang-en\">Beijing Institute of Technology.</span><span class=\"lang-zh\" aria-hidden=\"true\">北京理工大学。</span></span>"
+  - "💻 In 2024, I interned at SenseTime, working with <a href=\"https://linchunze.github.io/\" target=\"_blank\" rel=\"noopener\">Chunze Lin</a> and <a href=\"https://scholar.google.com/citations?hl=zh-CN&user=KmxEHm4AAAAJ&view_op=list_works&sortby=pubdate\" target=\"_blank\" rel=\"noopener\">Quan Wang</a>."
+  - "👨‍💻 From 2024 to 2026, I was a research assistant at Westlake University, supervised by Professor <a href=\"https://icoz69.github.io/\" target=\"_blank\" rel=\"noopener\">Chi Zhang</a>."
+  - "💼 I'm currently interning at StepFun, working with <a href=\"https://scholar.google.com/citations?user=LbwqJBQAAAAJ\" target=\"_blank\" rel=\"noopener\">Yucheng Han</a>, <a href=\"https://scholar.google.com/citations?user=tgDc0fsAAAAJ\" target=\"_blank\" rel=\"noopener\">Xianfang Zeng</a> and <a href=\"https://scholar.google.com/citations?user=BJdigYsAAAAJ\" target=\"_blank\" rel=\"noopener\">Gang Yu</a>."
+  - "📫 Contact: <a href=\"mailto:lcbit2001@gmail.com\">lcbit2001@gmail.com</a>"
+
+links:
+  - label: "GitHub"
+    url: "https://github.com/MingkunLei"
+  - label: "Google Scholar"
+    url: "https://scholar.google.com/citations?user=4n4tJNMAAAAJ&hl=zh-CN"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/%E6%98%8E%E5%9D%A4-%E9%9B%B7-03a0352a7/"
+
+# Research 页论文列表（按时间倒序排列，完整收录 cv.tex 全部 8 篇论文，参考 pi.website 三级时间线卡片风格）
+# - style: featured -> 一作已中稿：细黑框 + 右下加粗硬阴影 + 黄色会议标签（badge）
+# - style: box      -> 共一预印本：极简浅灰细框（无硬阴影、无黄标）
+# - style: plain    -> 非一作论文：无边框极简时间线条目（不强调）
+papers:
+  - title: "eDMD: Endpoint Distribution Matching for Few-Step Diffusion Distillation"
+    authors: "Tong Zhao, Xianfang Zeng, Yucheng Han, Ruoyu Wang, <strong>Mingkun Lei</strong>, Gang Yu, Chi Zhang"
+    style: "plain"
+    date: "arXiv · Nov 2026"
+    summary: "Endpoint critic trained exclusively on delivered outputs for unbiased few-step distribution matching distillation."
+    url: "https://arxiv.org/abs/2611.17194"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2611.17194"
+      - label: "Code"
+        url: "https://github.com/Westlake-AGI-Lab/eDMD"
+
+  - title: "BAG: Budget-Aware Gating for Diffusion Caching"
+    authors: "Tong Zhao, <strong>Mingkun Lei</strong>, Yucheng Han, Chi Zhang"
+    style: "plain"
+    date: "AAAI 2027 · Aug 2026"
+    summary: "Compact (<1K-param) online gating network unifying global budget pacing with instance-adaptive feature reuse for DiTs."
+    url: "https://arxiv.org/abs/2608.09231"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2608.09231"
+      - label: "Code"
+        url: "https://github.com/Westlake-AGI-Lab/BAG"
+
+  - title: "Budget-Constrained Step-Level Diffusion Caching"
+    authors: "<strong>Mingkun Lei</strong>, Tong Zhao, Liangyu Yuan, Chi Zhang"
+    style: "featured"
+    badge: "ICML 2026"
+    date: "Jun 2026"
+    summary: "BudCache formulates step-level diffusion caching under a strict compute budget via offline Simulated Annealing and Hill Climbing search."
+    url: "https://arxiv.org/abs/2606.13496"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2606.13496"
+      - label: "Code"
+        url: "https://github.com/Westlake-AGI-Lab/BudCache"
+
+  - title: "Improving Diffusion Generalization with Weak-to-Strong Segmented Guidance"
+    authors: "Liangyu Yuan, Yufei Huang, <strong>Mingkun Lei</strong>, Tong Zhao, Ruoyu Wang, Changxi Chi, Yiwei Wang, Chi Zhang"
+    style: "plain"
+    date: "CVPR 2026 · Mar 2026"
+    summary: "Segmented Guidance (SGG) unifying weak-to-strong guidance signals at inference and training time to improve diffusion generalization."
+    url: "https://arxiv.org/abs/2603.20584"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2603.20584"
+      - label: "Code"
+        url: "https://github.com/Westlake-AGI-Lab/SGG"
+
+  - title: "Few-Step Diffusion Sampling Through Instance-Aware Discretizations"
+    authors: "Liangyu Yuan, Ruoyu Wang, Tong Zhao, Dingwen Fu, <strong>Mingkun Lei</strong>, Beier Zhu, Chi Zhang"
+    style: "plain"
+    date: "CVPR 2026 · Mar 2026"
+    summary: "Instance-aware discretization predicting input-dependent sampling timesteps for few-step diffusion and flow-matching models."
+    url: "https://arxiv.org/abs/2603.17671"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2603.17671"
+
+  - title: "DyWeight: Dynamic Gradient Weighting for Few-Step Diffusion Sampling"
+    authors: "Tong Zhao*, <strong>Mingkun Lei*</strong>, Liangyu Yuan*, Yanming Yang, Chenxi Song, Yang Wang, Beier Zhu, Chi Zhang"
+    style: "box"
+    date: "arXiv · Mar 2026"
+    summary: "Dynamic gradient weighting to improve sample quality and trajectory stability for few-step diffusion sampling."
+    url: "https://arxiv.org/abs/2603.11607"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2603.11607"
+      - label: "Code"
+        url: "https://github.com/Westlake-AGI-Lab/DyWeight"
+
+  - title: "CleanStyle: Plug-and-Play Style Conditioning Purification for T2I Stylization"
+    authors: "Xiaoman Feng*, <strong>Mingkun Lei*</strong>, Yang Wang, Dingwen Fu, Chi Zhang"
+    style: "box"
+    date: "arXiv · Feb 2026"
+    summary: "Plug-and-play SVD-based style embedding purification and style-specific CFG that suppresses content leakage without retraining."
+    url: "https://arxiv.org/abs/2602.20721"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2602.20721"
+      - label: "Code"
+        url: "https://github.com/Westlake-AGI-Lab/CleanStyle"
+
+  - title: "StyleStudio: Text-Driven Style Transfer with Selective Control of Style Elements"
+    authors: "<strong>Mingkun Lei</strong>, Xue Song, Beier Zhu, Hao Wang, Chi Zhang"
+    style: "featured"
+    badge: "CVPR 2025"
+    date: "Dec 2024"
+    summary: "Text-driven style transfer enabling selective control over individual style elements without distorting target content."
+    url: "https://arxiv.org/abs/2412.08503"
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2412.08503"
+      - label: "Code"
+        url: "https://github.com/Westlake-AGI-Lab/StyleStudio"
