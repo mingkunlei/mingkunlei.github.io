@@ -129,10 +129,11 @@ body {
 }
 
 /* ==========================================================================
-   1. Home & Research Pages — Left-Aligned pi.website Column + Timeline
+   1. Home & Research Pages — Left-Half pi.website Column + Timeline
    ========================================================================== */
 .pi-column {
-  max-width: 780px;
+  width: clamp(680px, 50vw, 820px);
+  max-width: 100%;
   margin: 0;
   padding: 52px 48px 96px 56px;
 }
@@ -201,7 +202,7 @@ body {
 }
 .pi-intro .hover-swap-center .lang-zh {
   justify-self: center;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
 }
 .pi-intro .hover-swap-left .lang-zh {
   justify-self: start;
@@ -318,6 +319,10 @@ body {
   height: 7px;
   border-radius: 1.5px;
   background: var(--ink);
+  transition: transform 0.14s ease;
+}
+.pi-tl-item:hover .pi-tl-dot {
+  transform: scale(1.22);
 }
 
 /* Base Card */
@@ -327,7 +332,7 @@ body {
   font-family: var(--font-mono);
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.14s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
 }
 
 /* Accepted paper / Featured post: thin top/left black border + bold hard right-bottom shadow */
@@ -336,29 +341,31 @@ body {
   border: 1px solid var(--ink);
   box-shadow: 2.5px 3px 0 var(--ink);
 }
-a.pi-card-featured:hover {
+.pi-card-featured:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3.5px 4px 0 var(--ink);
+  box-shadow: 4px 4.5px 0 var(--ink);
 }
 
-/* Standard preprint / normal post: clean subtle hairline border */
+/* Standard preprint / normal post: clean subtle hairline border, soft shadow on hover */
 .pi-card-box {
   background: var(--card-bg);
   border: 1px solid var(--line);
 }
 .pi-card-box:hover {
-  border-color: var(--ink);
+  background: var(--surface);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(17, 17, 17, 0.07);
 }
 
-/* Plain open timeline row (non-first-author papers / minor posts — matches pi.website borderless rows) */
+/* Plain open timeline row: stays completely borderless, soft shadow on hover */
 .pi-card-plain {
   background: transparent;
   border: 1px solid transparent;
   padding: 14px 20px 16px;
 }
 .pi-card-plain:hover {
-  border-color: var(--line);
-  background: var(--card-bg);
+  background: rgba(252, 251, 248, 0.78);
+  box-shadow: 0 4px 16px rgba(17, 17, 17, 0.06);
 }
 .pi-card-plain .pi-card-title {
   font-weight: 500;
@@ -988,7 +995,7 @@ a.pi-card-title:hover {
 }
 
 @media (max-width: 720px) {
-  .pi-column { padding: 32px 20px 64px; }
+  .pi-column { width: 100%; min-width: 0; max-width: 100%; padding: 32px 20px 64px; }
   .post-container { padding: 28px 20px 64px; }
   .pi-brand { font-size: 26px; }
   .pi-card-top { flex-direction: column; gap: 4px; }
