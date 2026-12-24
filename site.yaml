@@ -26,8 +26,6 @@ links:
     url: "https://github.com/MingkunLei"
   - label: "Google Scholar"
     url: "https://scholar.google.com/citations?user=4n4tJNMAAAAJ&hl=zh-CN"
-  - label: "LinkedIn"
-    url: "https://www.linkedin.com/in/%E6%98%8E%E5%9D%A4-%E9%9B%B7-03a0352a7/"
 
 # Research 页论文列表（按时间倒序排列，完整收录 cv.tex 全部 8 篇论文，参考 pi.website 三级时间线卡片风格）
 # - style: featured -> 一作已中稿：细黑框 + 右下加粗硬阴影 + 黄色会议标签（badge）
